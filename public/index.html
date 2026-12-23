@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOSS Live Console</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/icons.svg#mic">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><nav>
+    <h1><span class="logo"><i></i><i></i><i></i><i></i><i></i></span>MOSS Live <span>Console</span></h1>
+    <a href="https://platform.moss.cn/docs/models/moss-live-1.1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/icons.svg#book"/></svg>开发文档<svg aria-hidden="true"><use href="/icons.svg#arrow"/></svg></a>
+    <button id="theme" title="切换深浅主题" aria-label="切换深浅主题"><svg aria-hidden="true"><use href="/icons.svg#moon"/></svg></button>
+  </nav></header>
+  <main>
+    <section class="stage" aria-label="语音通话">
+      <div class="top"><span id="state" role="status">未连接</span><span><svg aria-hidden="true"><use href="/icons.svg#duplex"/></svg>全双工</span></div>
+      <time id="timer">00:00</time>
+      <canvas aria-hidden="true"></canvas>
+      <div class="controls">
+        <button id="mic" aria-label="静音" title="静音" disabled><svg aria-hidden="true"><use href="/icons.svg#mic"/></svg></button>
+        <button id="call"><svg aria-hidden="true"><use href="/icons.svg#phone"/></svg><b>开始通话</b></button>
+        <button id="stop" aria-label="打断回答" title="打断回答" disabled><svg aria-hidden="true"><use href="/icons.svg#stop"/></svg></button>
+      </div>
+      <div id="hint" role="status">通话中可随时开口打断 AI</div>
+    </section>
+    <section class="history">
+      <div class="tabs">
+        <button aria-pressed="true" aria-controls="chat"><svg aria-hidden="true"><use href="/icons.svg#chat"/></svg>对话记录</button>
+        <button aria-pressed="false" aria-controls="log"><svg aria-hidden="true"><use href="/icons.svg#log"/></svg>事件日志</button>
+        <button id="clear" title="清空当前记录" aria-label="清空当前记录"><svg aria-hidden="true"><use href="/icons.svg#trash"/></svg></button>
+      </div>
+      <div class="feed" id="chat" role="log"></div>
+      <div class="feed" id="log" hidden></div>
+      <div id="empty"><svg aria-hidden="true"><use href="/icons.svg#audio"/></svg><span>开始通话后，这里将显示实时对话</span></div>
+    </section>
+    <form>
+      <h2><svg aria-hidden="true"><use href="/icons.svg#tune"/></svg>会话设置<button type="reset" title="恢复默认设置" aria-label="恢复默认设置"><svg aria-hidden="true"><use href="/icons.svg#reset"/></svg></button></h2>
+      <fieldset>
+        <label>模型<span class="model"><svg aria-hidden="true"><use href="/icons.svg#cube"/></svg>moss-live-1.1</span></label>
+        <label>回复语言<span class="select">
+          <select id="language">
+            <option value="zh">中文</option><option value="auto">自动跟随</option>
+            <option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option>
+          </select><svg aria-hidden="true"><use href="/icons.svg#down"/></svg>
+        </span></label>
+        <label>系统提示词
+          <textarea id="prompt" maxlength="16000" placeholder="设置 AI 的回答风格">你是一位友好、自然的语音助手。请用简短、口语化的方式回答问题。</textarea>
+        </label>
+        <div>接话策略</div>
+        <div class="presets">
+          <label><input type="radio" name="preset" value="cautious">谨慎</label>
+          <label><input type="radio" name="preset" value="normal" checked>标准</label>
+          <label><input type="radio" name="preset" value="eager">积极</label>
+        </div>
+        <h3><label for="device">麦克风</label><button type="button" id="check">检测输入</button></h3>
+        <span class="select">
+          <select id="device"><option value="">系统默认麦克风</option></select>
+          <svg aria-hidden="true"><use href="/icons.svg#down"/></svg>
+        </span>
+        <meter id="level" min="0" max="1" value="0" aria-label="麦克风输入音量"></meter>
+        <label class="toggle">回声消除<input id="echo" type="checkbox" role="switch" checked></label>
+        <label class="toggle">噪声抑制<input id="noise" type="checkbox" role="switch" checked></label>
+      </fieldset>
+    </form>
+  </main>
+</body>
+</html>
